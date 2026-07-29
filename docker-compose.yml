@@ -1,0 +1,25 @@
+services:
+  pg:
+    image: postgres:16
+    container_name: explain_stand
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stand
+      POSTGRES_PASSWORD: stand
+      POSTGRES_DB: stand
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "work_mem=4MB"
+      - "-c"
+      - "track_io_timing=on"
+
+volumes:
+  pgdata:
